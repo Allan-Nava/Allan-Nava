@@ -54,11 +54,11 @@ Outside work: snowboarding, climbing, workouts and videogames.
 ## 🧩 Latest Projects
 
 <!-- BLOG-POST-LIST:START -->
+- [streamprobe-operator](https://allan-nava.github.io/project/2026/11/23/github-streamprobe-operator.html)
 - [nava-ui](https://allan-nava.github.io/project/2026/11/11/github-nava-ui.html)
 - [cragbook](https://allan-nava.github.io/project/2026/10/22/github-cragbook.html)
 - [cragcast](https://allan-nava.github.io/project/2026/10/13/github-cragcast.html)
 - [latencyprobe](https://allan-nava.github.io/project/2026/10/10/github-latencyprobe.html)
-- [agent-ledger](https://allan-nava.github.io/project/2026/10/10/github-agent-ledger.html)
 <!-- BLOG-POST-LIST:END -->
 
 > Auto-updated from my site [allan-nava.github.io](https://allan-nava.github.io/).

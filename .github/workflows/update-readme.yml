@@ -41,6 +41,7 @@ jobs:
           projects = json.load(open("featured.json"))
           if not projects:
               raise SystemExit(0)
+          # The site's scripts/check_featured.rb has the same names in BADGES: change both.
           BADGE = {
               "Go": ("00ADD8", "go", "white"),
               "Java": ("ED8B00", "openjdk", "white"),

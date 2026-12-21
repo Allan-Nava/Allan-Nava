@@ -29,3 +29,52 @@ jobs:
           feed_list: "https://allan-nava.github.io/projects/feed.xml"
           max_post_count: 5
           comment_tag_name: "BLOG-POST-LIST"
+
+      # The FEATURED region comes from the site's _data/featured.yml, published as
+      # /featured.json: the same list as the About page's "Open source" section. If the
+      # fetch fails or the list is empty, the README is left as it is.
+      - name: Featured projects from allan-nava.github.io
+        run: |
+          curl -fsSL https://allan-nava.github.io/featured.json -o featured.json || exit 0
+          python3 - <<'PY'
+          import json, re
+          projects = json.load(open("featured.json"))
+          if not projects:
+              raise SystemExit(0)
+          BADGE = {
+              "Go": ("00ADD8", "go", "white"),
+              "Java": ("ED8B00", "openjdk", "white"),
+              "TypeScript": ("3178C6", "typescript", "white"),
+              "JavaScript": ("F7DF1E", "javascript", "black"),
+              "Docker": ("2496ED", "docker", "white"),
+              "CSS": ("1572B6", "css3", "white"),
+          }
+          def badge(lang):
+              colour, logo, text = BADGE.get(lang, ("555555", "", "white"))
+              return (f"![{lang}](https://img.shields.io/badge/{lang}-{colour}"
+                      f"?style=flat&logo={logo}&logoColor={text})")
+          rows = ["| Project | Description | |", "|---------|-------------|--|"]
+          for p in projects:
+              desc = p["description"].replace("|", "\\|")
+              if p.get("live"):
+                  desc += f" [Live]({p['live']})"
+              stars = (f"![stars](https://img.shields.io/github/stars/Allan-Nava/{p['name']}"
+                       "?style=flat&color=10cf53&labelColor=050505)")
+              badges = " ".join(badge(l) for l in p["languages"]) + " " + stars
+              rows.append(f"| **[{p['name']}]({p['url']})** | {desc} | {badges} |")
+          readme = open("README.md").read()
+          block = "<!-- FEATURED:START -->\n" + "\n".join(rows) + "\n<!-- FEATURED:END -->"
+          readme = re.sub(r"<!-- FEATURED:START -->.*?<!-- FEATURED:END -->",
+                          lambda _: block, readme, flags=re.S)
+          open("README.md", "w").write(readme)
+          PY
+          rm -f featured.json
+
+      - name: Commit the featured projects
+        run: |
+          git diff --quiet README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am ":robot: Featured projects from the site"
+          git pull --rebase
+          git push

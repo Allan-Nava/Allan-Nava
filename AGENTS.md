@@ -10,7 +10,8 @@ Questo file definisce le regole operative per gli agent (Copilot, Claude, altri 
 - **Commit gitmoji**: la history usa prefissi gitmoji-style (`:zap:`, `:robot:`, `:sparkles:`). Mantenere lo stile. I commit automatici delle Action usano `:robot:`.
 - **Zone gestite dalle Action = intoccabili a mano**: il contenuto tra i marker HTML lo riscrivono i workflow. Mantenere i marker intatti, mai svuotarli/editarli a mano:
   - `<!-- BLOG-POST-LIST:START -->` … `<!-- BLOG-POST-LIST:END -->` (ultimi progetti dal feed `/projects/feed.xml` di allan-nava.github.io — `update-readme.yml`)
-- **Profilo snello, pensato per chi recluta** (2026-10-13): presentazione, What I work on, 6 progetti in evidenza, tech stack, ultimi progetti. Streak, metrics, snake, recent activity e WakaTime tolti insieme ai loro workflow: non rimetterli senza richiesta. I branch `output`, `assets-summary`, `assets-metrics` restano inutilizzati, da cancellare solo se l'utente lo decide.
+  - `<!-- FEATURED:START -->` … `<!-- FEATURED:END -->` (tabella "Featured Projects" da `https://allan-nava.github.io/featured.json`, cioè `_data/featured.yml` del sito — lo stesso elenco della sezione Open source di `/about/`; un progetto si cambia lì, mai qui — `update-readme.yml`)
+- **Profilo snello, pensato per chi recluta** (2026-10-13): presentazione, What I work on, i progetti in evidenza (10, dall'elenco del sito), tech stack, ultimi progetti. Streak, metrics, snake, recent activity e WakaTime tolti insieme ai loro workflow: non rimetterli senza richiesta. I branch `output`, `assets-summary`, `assets-metrics` restano inutilizzati, da cancellare solo se l'utente lo decide.
 - **Tema coerente SEMPRE**: accento verde `#10cf53` su sfondo nero `#050505`, testo bianco `#ffffff`. Ogni nuova stat card / badge / servizio va allineato a questa palette.
 - **Allineare tutto**: ogni modifica fattuale (nuovo workflow, nuova sezione, nuovo servizio) va propagata a `README.md`, ai marker, a questo file e a `CLAUDE.md`.
 - **Todo → `BACKLOG.md`** (fonte unica, item con `id` stabile + issue collegata). Non sparpagliare TODO. Item nice-to-have = 🟠 `[backlog]`, non proporli come "next". Aggiornare backlog **e** issue insieme quando lo stato cambia.
@@ -31,7 +32,7 @@ Questo file definisce le regole operative per gli agent (Copilot, Claude, altri 
 
 | Workflow | Scrive su | Trigger |
 |----------|-----------|---------|
-| `.github/workflows/update-readme.yml` | `README.md` (regione `BLOG-POST-LIST`, ultimi progetti) su master | ogni 6 h + push |
+| `.github/workflows/update-readme.yml` | `README.md` (regioni `BLOG-POST-LIST`, ultimi progetti, e `FEATURED`, progetti in evidenza) su master | ogni 6 h + push |
 | `.github/workflows/stale.yml`, `issue-triage.yml` | issue e PR (label, stale/close) | pianificato / all'apertura |
 
 ## Trappole note / regole tecniche

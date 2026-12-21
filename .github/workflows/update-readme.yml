@@ -58,6 +58,8 @@ jobs:
               desc = p["description"].replace("|", "\\|")
               if p.get("live"):
                   desc += f" [Live]({p['live']})"
+              if p.get("page"):
+                  desc += f" [Project page]({p['page']})"
               stars = (f"![stars](https://img.shields.io/github/stars/Allan-Nava/{p['name']}"
                        "?style=flat&color=10cf53&labelColor=050505)")
               badges = " ".join(badge(l) for l in p["languages"]) + " " + stars

@@ -60,11 +60,11 @@ Outside work: snowboarding, climbing, workouts and videogames.
 ## 🧩 Latest Projects
 
 <!-- BLOG-POST-LIST:START -->
+- [cragcast-alexa](https://allan-nava.github.io/project/2026/12/26/github-cragcast-alexa.html)
 - [nomad2k8s](https://allan-nava.github.io/project/2026/12/07/github-nomad2k8s.html)
 - [streamprobe-operator](https://allan-nava.github.io/project/2026/11/23/github-streamprobe-operator.html)
 - [nava-ui](https://allan-nava.github.io/project/2026/11/11/github-nava-ui.html)
 - [cragbook](https://allan-nava.github.io/project/2026/10/22/github-cragbook.html)
-- [cragcast](https://allan-nava.github.io/project/2026/10/13/github-cragcast.html)
 <!-- BLOG-POST-LIST:END -->
 
 > Auto-updated from my site [allan-nava.github.io](https://allan-nava.github.io/).
